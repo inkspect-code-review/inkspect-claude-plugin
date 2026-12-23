@@ -1,0 +1,12 @@
+{
+  "name": "inkspect-plugins",
+  "description": "Inkspect code review and repository search for Claude Code.",
+  "owner": { "name": "Inkspect" },
+  "plugins": [
+    {
+      "name": "inkspect",
+      "source": "./plugins/inkspect",
+      "description": "Review local changes or a pull request, read past findings, and ask questions with file and line references. Requires the Inkspect CLI and an Inkspect Cloud account."
+    }
+  ]
+}
