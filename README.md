@@ -23,12 +23,13 @@ Start with `/inkspect:review preview staged` in a Git checkout. It lists the fil
 | `/inkspect:review pr 42` | Review a pull request in the current repository after approval. |
 | `/inkspect:findings` | Check the last review in this session without resubmitting it. |
 | `/inkspect:ask Where are duplicate webhooks rejected?` | Answer from the Cloud index with file and line references. |
+| `/inkspect:cli Check review <review-id> and fix confirmed issues` | Read the saved report, verify its findings against current files and test requested fixes. |
 
 Search and reviews consume workspace credits. A confirmed local review sends the selected files' before and after contents to Inkspect Cloud. Read the [plugin guide](plugins/inkspect/README.md) for scope, data handling and troubleshooting.
 
 ## Development
 
-The [marketplace](.claude-plugin/marketplace.json) lists one [plugin](plugins/inkspect). The three skills use the existing CLI. This repository contains no background server or install hook.
+The [marketplace](.claude-plugin/marketplace.json) lists one [plugin](plugins/inkspect). The four skills use the existing CLI. The [CLI skill](plugins/inkspect/skills/cli/SKILL.md) covers the full command set. This repository contains no background server or install hook.
 
 From the repository root, validate both the catalog and the plugin with Claude Code 2.1.305 or later.
 

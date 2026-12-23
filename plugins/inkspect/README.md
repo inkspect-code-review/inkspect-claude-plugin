@@ -12,7 +12,7 @@ In Claude Code 2.1.275 or later, install from the Inkspect repository.
 
 Use Claude Code on a machine with the [Inkspect CLI](https://inkspect.ai/cli) on your PATH. Run `inkspect login` in your terminal, compare the code in your browser and choose the workspace. Check the selection with `inkspect whoami`. The plugin does not install the CLI or manage credentials.
 
-You can try the first example offline in a Git checkout with a commit and staged changes. Cloud requests require a workspace with access to the repository. Code search requires a Cloud index.
+You can try the first example offline in a Git checkout with staged changes. A local review uses the signed-in workspace. PR reviews need a connected repository. Code search requires a Cloud index.
 
 ## Try it
 
@@ -23,18 +23,32 @@ You can try the first example offline in a Git checkout with a commit and staged
 | `/inkspect:review pr 42` | Identify PR 42 in the current repository and confirm the Cloud review. |
 | `/inkspect:findings` | Read the most recent review ID returned in this session. You can also supply an ID. |
 | `/inkspect:ask Where do we reject a duplicate webhook?` | Trace the answer to indexed source lines. Specify the repository as the first argument if it is unclear. |
+| `/inkspect:cli Show the latest index status for owner/repo` | Use the full CLI reference to check indexing without starting a new job. |
+| `/inkspect:cli Verify review <review-id> and fix confirmed issues` | Read the report, check which findings still apply and run relevant tests after requested edits. |
 
 Use `/inkspect:review staged` to submit only staged changes after preview. To select a different repository for a PR, use `/inkspect:review pr 42 owner/repo`. Replace the number and repository with your own.
+
+## Resume by ID
+
+Replace `<review-id>` with the returned local `id` or PR `job.id`. Use the same workspace. For a PR, append `--repo owner/repo` to each CLI command.
+
+```sh
+inkspect review status <review-id> --format json
+inkspect review show <review-id> --format json
+```
+
+In Claude Code, use `/inkspect:findings <review-id>` for a read-only summary. For follow-up work, give `/inkspect:cli` a task in your own words. It can verify a finding, make explicitly requested fixes and run relevant tests. It never submits another paid review as part of fixing findings.
 
 ## Data and credits
 
 These are instructions for Claude Code. They run through the installed CLI when you invoke a command. There are no background hooks, bundled executables or automatic retries.
 
-- A local preview uses the CLI to compare files with Git. A confirmed local review sends the selected files' before and after contents, paths, baseline and snapshot metadata to Inkspect Cloud. New untracked files are excluded. Review the paths and your ignore rules before approving.
+- A local preview uses the CLI to compare files with Git. A confirmed local review sends the selected files' before and after contents, paths, baseline, task text and snapshot metadata to Inkspect Cloud. The review shortcut excludes untracked files. Use `/inkspect:cli Preview local changes including untracked files` to explicitly include them. Review the paths and your ignore rules before approving.
 - Before submission the CLI requests account and workspace details so you can confirm the destination. The skill asks for approval in the conversation. The CLI reads the files again at submission, so pause edits until the upload finishes.
-- A PR request identifies the repository and pull request. Inkspect Cloud fetches the PR through the connected account. Reviews consume workspace credits. The plugin does not post comments, run tests or modify files.
+- A PR request identifies the repository and pull request. Inkspect Cloud fetches the PR through the connected account. Reviews consume workspace credits. The review and findings shortcuts do not post comments, run tests or modify files.
 - A question sends your query and repository selection to Cloud and uses retrieval credits. A source lookup sends the reference ID and surrounding line count. The CLI can check local revision and working tree state to flag stale results.
 - Looking up a review sends its ID and repository context. Returned source excerpts, findings, file names and other command results can appear in the Claude session.
+- The [CLI skill](skills/cli/SKILL.md) also covers setup, repository selection, indexing, skill management, client updates and MCP. Ask for the specific operation you want. The CLI's `skill` subcommands manage the Codex skill. Claude Code manages this plugin separately.
 
 ## Troubleshooting
 
