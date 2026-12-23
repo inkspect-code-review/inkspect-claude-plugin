@@ -10,7 +10,7 @@ Run this in Claude Code 2.1.275 or later with GitHub access to this repository.
 /plugin install inkspect --marketplace inkspect-code-review/inkspect-claude-plugin
 ```
 
-Install the [Inkspect CLI](https://inkspect.ai/cli) separately. To use Inkspect Cloud, run `inkspect login` in your terminal and approve the intended workspace. The plugin works in local Claude Code sessions with the CLI on PATH.
+Install the [Inkspect CLI](https://inkspect.si/cli) separately. To use Inkspect Cloud, run `inkspect login` in your terminal and approve the intended workspace. The plugin works in local Claude Code sessions with the CLI on PATH.
 
 ## Try a review
 

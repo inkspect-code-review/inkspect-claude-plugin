@@ -1,10 +1,10 @@
 {
   "name": "inkspect",
   "displayName": "Inkspect",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Review local changes or pull requests, verify and fix findings on request, search code with citations and use the Inkspect CLI. Cloud operations require an Inkspect account.",
   "author": { "name": "Inkspect" },
-  "homepage": "https://inkspect.ai/cli",
+  "homepage": "https://inkspect.si/cli",
   "repository": "https://github.com/inkspect-code-review/inkspect-claude-plugin",
   "license": "MIT",
   "keywords": ["code-review", "pull-requests", "code-search"]

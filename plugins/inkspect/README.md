@@ -10,7 +10,7 @@ In Claude Code 2.1.275 or later, install from the Inkspect repository.
 /plugin install inkspect --marketplace inkspect-code-review/inkspect-claude-plugin
 ```
 
-Use Claude Code on a machine with the [Inkspect CLI](https://inkspect.ai/cli) on your PATH. Run `inkspect login` in your terminal, compare the code in your browser and choose the workspace. Check the selection with `inkspect whoami`. The plugin does not install the CLI or manage credentials.
+Use Claude Code on a machine with the [Inkspect CLI](https://inkspect.si/cli) on your PATH. Run `inkspect login` in your terminal, compare the code in your browser and choose the workspace. Check the selection with `inkspect whoami`. The plugin does not install the CLI or manage credentials.
 
 You can try the first example offline in a Git checkout with staged changes. A local review uses the signed-in workspace. PR reviews need a connected repository. Code search requires a Cloud index.
 
@@ -44,6 +44,8 @@ In Claude Code, use `/inkspect:findings <review-id>` for a read-only summary. Fo
 These are instructions for Claude Code. They run through the installed CLI when you invoke a command. There are no background hooks, bundled executables or automatic retries.
 
 - A local preview uses the CLI to compare files with Git. A confirmed local review sends the selected files' before and after contents, paths, baseline, task text and snapshot metadata to Inkspect Cloud. The review shortcut excludes untracked files. Use `/inkspect:cli Preview local changes including untracked files` to explicitly include them. Review the paths and your ignore rules before approving.
+- Inkspect Cloud runs at `app.inkspect.si`. Links to `inkspect.si` open the Inkspect website, which may redirect to `inkspect.ai`. Inkspect operates both domains.
+- The separately installed CLI signs in with its own saved login, or with an Inkspect CLI key if the user has configured one. The plugin's skills never read, store or pass credentials, and never change the CLI's server address.
 - Before submission the CLI requests account and workspace details so you can confirm the destination. The skill asks for approval in the conversation. The CLI reads the files again at submission, so pause edits until the upload finishes.
 - A PR request identifies the repository and pull request. Inkspect Cloud fetches the PR through the connected account. Reviews consume workspace credits. The review and findings shortcuts do not post comments, run tests or modify files.
 - A question sends your query and repository selection to Cloud and uses retrieval credits. A source lookup sends the reference ID and surrounding line count. The CLI can check local revision and working tree state to flag stale results.
@@ -54,4 +56,4 @@ These are instructions for Claude Code. They run through the installed CLI when 
 
 If the CLI is unavailable, check your PATH in the terminal where you start Claude Code. If a request is denied, check the selected workspace and repository access. If a review times out, use `/inkspect:findings` with its ID to check progress before considering a new review. A partial index or a changed local checkout can leave gaps in an answer.
 
-[CLI guide](https://inkspect.ai/cli-docs) · [Privacy](https://inkspect.ai/privacy) · [Support](mailto:support@inkspect.ai) · [Security](https://inkspect.ai/security)
+[CLI guide](https://inkspect.si/cli-docs) · [Privacy](https://inkspect.si/privacy) · [Support](mailto:support@inkspect.ai) · [Security](https://inkspect.si/security)
