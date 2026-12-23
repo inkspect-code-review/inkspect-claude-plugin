@@ -1,6 +1,6 @@
 ---
 name: review
-description: Preview a local snapshot or request one Inkspect Cloud review of tracked changes, staged changes, or a GitHub pull request. Submitting uses credits.
+description: Preview a local snapshot or request one Inkspect Cloud review of tracked changes, staged changes, or a GitHub pull request. Submitting uses credits. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.
 argument-hint: "preview [staged] | local | staged | pr <number> [owner/repo]"
 disable-model-invocation: true
 ---

@@ -25,6 +25,8 @@ Start with `/inkspect:review preview staged` in a Git checkout. It lists the fil
 | `/inkspect:ask Where are duplicate webhooks rejected?` | Answer from the Cloud index with file and line references. |
 | `/inkspect:cli Check review <review-id> and fix confirmed issues` | Read the saved report, verify its findings against current files and test requested fixes. |
 
+Another AI model, not Claude, writes the review findings. Inkspect Cloud runs it through Amazon Bedrock (Amazon Web Services) by default, or through the provider your workspace selected. The [plugin guide](plugins/inkspect/README.md#ai-models-that-write-the-results) names the other providers.
+
 Search and reviews consume workspace credits. A confirmed local review sends the selected files' before and after contents to Inkspect Cloud. Read the [plugin guide](plugins/inkspect/README.md) for scope, data handling and troubleshooting.
 
 ## Development

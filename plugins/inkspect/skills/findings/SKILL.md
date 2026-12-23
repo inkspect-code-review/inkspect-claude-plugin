@@ -1,6 +1,6 @@
 ---
 name: findings
-description: Read the status and findings of an existing Inkspect Cloud review by ID without starting a new review.
+description: Read the status and findings of an existing Inkspect Cloud review by ID without starting a new review. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.
 argument-hint: "[review-id] [owner/repo]"
 disable-model-invocation: true
 ---

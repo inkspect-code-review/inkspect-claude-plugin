@@ -39,6 +39,19 @@ inkspect review show <review-id> --format json
 
 In Claude Code, use `/inkspect:findings <review-id>` for a read-only summary. For follow-up work, give `/inkspect:cli` a task in your own words. It can verify a finding, make explicitly requested fixes and run relevant tests. It never submits another paid review as part of fixing findings.
 
+## AI models that write the results
+
+Another AI model, not Claude, writes the review findings. When you confirm a review, Inkspect Cloud sends the code and context to that model and returns its report. Claude then reads the report and presents it to you. Inkspect Cloud is run by FA Creative & Technologies Ltd, trading as Inkspect.
+
+| Task | Who runs the model |
+| --- | --- |
+| Managed reviews (default) | Inkspect Cloud, using models hosted on Amazon Bedrock by Amazon Web Services. Inkspect also lists OpenAI as a review provider. |
+| Checks on proposed findings | Inkspect Cloud may send code snippets and proposed findings through OpenRouter to the company that hosts the selected model. |
+| Reviews with your own provider key | The AI provider that your workspace admin selected. |
+| Code search with `/inkspect:ask` | Models from Cohere, reached directly or through Amazon Bedrock, search and rank the code. They do not write an answer. Claude writes the answer from the returned source lines. |
+
+AI findings can be wrong, so check them against your code. See the [privacy policy](https://inkspect.si/privacy) for the current providers and how they handle data.
+
 ## Data and credits
 
 These are instructions for Claude Code. They run through the installed CLI when you invoke a command. There are no background hooks, bundled executables or automatic retries.

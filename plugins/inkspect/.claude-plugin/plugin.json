@@ -1,8 +1,8 @@
 {
   "name": "inkspect",
   "displayName": "Inkspect",
-  "version": "0.1.2",
-  "description": "Review local changes or pull requests, verify and fix findings on request, search code with citations and use the Inkspect CLI. Cloud operations require an Inkspect account.",
+  "version": "0.1.3",
+  "description": "Review local changes or pull requests, verify and fix findings on request, search code with citations and use the Inkspect CLI. Cloud operations require an Inkspect account. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.",
   "author": { "name": "Inkspect" },
   "homepage": "https://inkspect.si/cli",
   "repository": "https://github.com/inkspect-code-review/inkspect-claude-plugin",

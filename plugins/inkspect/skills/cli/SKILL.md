@@ -1,6 +1,6 @@
 ---
 name: cli
-description: Use the full Inkspect CLI for a specific task, including checking existing reviews, verifying and fixing findings on request, choosing local file scope, PR reruns, code search, indexing, diagnostics and setup guidance.
+description: Use the full Inkspect CLI for a specific task, including checking existing reviews, verifying and fixing findings on request, choosing local file scope, PR reruns, code search, indexing, diagnostics and setup guidance. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.
 argument-hint: "<task in your own words>"
 disable-model-invocation: true
 ---

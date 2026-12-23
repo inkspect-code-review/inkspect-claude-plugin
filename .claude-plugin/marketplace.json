@@ -6,7 +6,7 @@
     {
       "name": "inkspect",
       "source": "./plugins/inkspect",
-      "description": "Review local changes or pull requests, verify and fix findings on request, search code with citations and use the Inkspect CLI. Cloud operations require an Inkspect account."
+      "description": "Review local changes or pull requests, verify and fix findings on request, search code with citations and use the Inkspect CLI. Cloud operations require an Inkspect account. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default."
     }
   ]
 }
