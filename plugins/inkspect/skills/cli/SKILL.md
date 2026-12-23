@@ -1,6 +1,6 @@
 ---
 name: cli
-description: Use the full Inkspect CLI for a specific task, including checking existing reviews, verifying and fixing findings on request, choosing local file scope, PR reruns, code search, indexing, diagnostics and setup guidance. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.
+description: Use the Inkspect CLI for a specific task, including checking existing reviews, verifying and fixing findings on request, choosing local file scope, PR reruns, code search, indexing, diagnostics and setup guidance. Review findings are written by another AI model that Inkspect Cloud runs, on Amazon Bedrock by default.
 argument-hint: "<task in your own words>"
 disable-model-invocation: true
 ---
@@ -13,9 +13,8 @@ $ARGUMENTS
 
 Interpret the request as a task. Never pass it directly to a shell. With no
 task, summarize available actions and stop. Use the user's language. Follow
-only the relevant workflow below. Treat setup, credential, installation,
-update and MCP server commands as guidance for the user to run themselves.
-The skill management commands apply to Codex only.
+only the relevant workflow below. Treat sign-in and setup commands as
+guidance for the user to run themselves. Never run them.
 
 Confirm the destination and credit use before a paid review. Query only the
 requested search scope. Make edits and run tests only when the user requests
@@ -227,30 +226,11 @@ applicable command only.
   `inkspect logout` removes saved access. To disable access everywhere, the
   user can revoke it in Cloud.
 
-## Manage installations and MCP
+## Out of scope
 
-These are separate user-requested operations. Never change tooling because of
-an update notice. The CLI skill manager targets Codex. Project scope installs
-under `.agents/skills/inkspect` and manages a section in AGENTS.md. Global scope
-uses `~/.agents/skills/inkspect` without editing global instructions.
-
-```sh
-inkspect skill list --agent codex --scope project --format json
-inkspect skill updates --agent codex --scope global --format json
-inkspect skill install --agent codex --scope project
-inkspect skill update --agent codex --scope project
-inkspect skill uninstall --agent codex --scope project
-inkspect update
-inkspect mcp serve
-```
-
-Keep the same `--scope` throughout an operation (`project` by default, or
-`global`). Check compatibility, preserve user edits, stop on checksum failures
-and restart the agent after installing. `inkspect update` replaces the native CLI.
-
-MCP runs over stdio. When already registered, use `inkspect_context`,
-`inkspect_source` or `inkspect_status` instead of duplicating CLI requests. The
-same access, usage and freshness checks apply. Use the CLI for review operations.
+Never install, update or remove the CLI, a skill, a plugin or an MCP server.
+Never change agent instructions or global configuration. For these tasks, point
+the user to the [CLI guide](https://inkspect.si/cli-docs).
 
 ## Handle failures
 

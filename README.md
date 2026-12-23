@@ -31,7 +31,7 @@ Search and reviews consume workspace credits. A confirmed local review sends the
 
 ## Development
 
-The [marketplace](.claude-plugin/marketplace.json) lists one [plugin](plugins/inkspect). The four skills use the existing CLI. The [CLI skill](plugins/inkspect/skills/cli/SKILL.md) covers the full command set. This repository contains no background server or install hook.
+The [marketplace](.claude-plugin/marketplace.json) lists one [plugin](plugins/inkspect). The four skills use the existing CLI. The [CLI skill](plugins/inkspect/skills/cli/SKILL.md) covers the other review, search and indexing commands. This repository contains no background server or install hook.
 
 From the repository root, validate both the catalog and the plugin with Claude Code 2.1.305 or later.
 
