@@ -212,7 +212,7 @@ inkspect doctor --format json
 
 Use `whoami` for live identity, workspace, role and expiry. Use `status` or
 `doctor` for project, Git and index diagnostics. If the CLI is missing, point to
-[installation](https://inkspect.si/cli). For setup, guide the user through the
+[installation](https://inkspect.ai/cli). For setup, guide the user through the
 applicable command only.
 
 - `inkspect login` opens browser approval. `inkspect login --no-browser` prints
@@ -220,7 +220,7 @@ applicable command only.
   approve their workspace. Never perform approval or collect credentials.
 - Sign-in is handled only by the user in their own terminal. Never read, set,
   request or pass keys or tokens, and never change the CLI's server address.
-  For automation, point to the [CLI guide](https://inkspect.si/cli-docs).
+  For automation, point to the [CLI guide](https://inkspect.ai/cli-docs).
 - `inkspect init` detects a GitHub origin. `inkspect init --repo owner/name`
   pins a mapping in `.inkspect.json` without overwriting an existing file.
   `inkspect logout` removes saved access. To disable access everywhere, the
@@ -230,7 +230,7 @@ applicable command only.
 
 Never install, update or remove the CLI, a skill, a plugin or an MCP server.
 Never change agent instructions or global configuration. For these tasks, point
-the user to the [CLI guide](https://inkspect.si/cli-docs).
+the user to the [CLI guide](https://inkspect.ai/cli-docs).
 
 ## Handle failures
 
